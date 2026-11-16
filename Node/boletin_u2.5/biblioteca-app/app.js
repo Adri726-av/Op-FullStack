@@ -19,6 +19,15 @@ app.use((req, res, next) => {
 // 1. Estaticos: CSS, JS e imagenes de public/
 app.use(express.static(__dirname + '/public'))
 
+const libros = [
+{ titulo: 'El Quijote', autor: 'Miguel de Cervantes', anio: 1605, disponible: false },
+{ titulo: 'Cien años de soledad', autor: 'Gabriel García Márquez', anio: 1967, disponible: false
+},
+{ titulo: 'La sombra del viento', autor: 'Carlos Ruiz Zafón', anio: 2001, disponible: false },
+{ titulo: 'Clean Code', autor: 'Robert C. Martin', anio: 2008, disponible: false },
+{ titulo: 'El nombre del viento', autor: 'Patrick Rothfuss', anio: 2007, disponible: false }
+]
+
 // 2. Rutas: cada una envia a su pagina
 app.get('/', (req, res) => {
   res.render('index', {titulo: 'Inicio'})
@@ -33,6 +42,15 @@ app.get('/horario', (req, res) => {
     { dia: 'Viernes', horas: '8:30 - 13:30' }
   ]
   res.render('horario', { titulo: 'Horario', horario })
+})
+
+app.get('/libros', (req, res) => {
+  res.render('libros', { titulo: 'Libros', libros })
+})
+
+app.get('/libros/disponibles', (req, res) => {
+  const disponibles = libros.filter(libro => libro.disponible)
+  res.render('libros', { titulo: 'Libros disponibles', libros: disponibles })
 })
 
 // 3. 404: siempre es la ultima

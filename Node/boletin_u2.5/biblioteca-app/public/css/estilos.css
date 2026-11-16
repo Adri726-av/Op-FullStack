@@ -25,3 +25,9 @@ th, td {
   padding: 8px;
   text-align: left;
 }
+.disponible { 
+  color: green; font-weight: bold; 
+}
+.prestado { 
+  color: red; font-weight: bold; 
+}
