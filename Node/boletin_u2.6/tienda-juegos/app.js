@@ -8,6 +8,7 @@ app.use(express.static(__dirname + '/public'))
 app.use('/', require('./routes/web'))
 app.use('/contacto', require('./routes/web'))
 app.use('/juegos', require('./routes/juegos'))
+app.use('/plataformas', require('./routes/plataformas'))
 // 404: siempre la última
 app.use((req, res) => {
 res.status(404).render('404', { titulo: 'Página no encontrada' })

@@ -9,8 +9,14 @@ const arrayJuegos = [
 { id: 'j05', titulo: 'Zelda: Tears of the Kingdom', plataforma: 'Switch', precio: 59.99 }
 ]
 
+const baratos = arrayJuegos.filter(juego => juego.precio < 30)
+
 router.get('/', (req, res) => {
   res.render('juegos', { titulo: 'Juegos', arrayJuegos })
+})
+
+router.get('/baratos', (req, res) => {
+  res.render('juegos', { titulo: 'Juegos de menos de 30€', arrayJuegos: baratos})
 })
 
 module.exports = router
