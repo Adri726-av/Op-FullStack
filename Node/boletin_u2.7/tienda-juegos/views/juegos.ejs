@@ -1,0 +1,25 @@
+<%- include('partials/cabecera') %>
+    <h1><%= titulo %></h1>
+    <% if (arrayJuegos.length > 0) { %>
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+            <th>Título</th>
+            <th>Plataforma</th>
+            <th>Precio</th>
+        </tr>
+        </thead>
+        <tbody>
+            <% arrayJuegos.forEach(fila => { %>
+            <tr>
+                <td><%= fila.titulo %></td>
+                <td><%= fila.plataforma %></td>
+                <td><%= fila.precio %>€</td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+    <% } else { %>
+        <div class="alert alert-info"> No hay juegos todavia</div>
+    <% } %>
+<%- include('partials/pie') %>
