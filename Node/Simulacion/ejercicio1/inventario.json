@@ -1,0 +1,8 @@
+[
+  { "titulo": "Mario Kart 8 Deluxe", "plataforma": "Switch", "precio": 49.99, "stock": 4 },
+  { "titulo": "Minecraft", "plataforma": "PC", "precio": 26.95, "stock": 0 },
+  { "titulo": "EA Sports FC 26", "plataforma": "PS5", "precio": 69.99, "stock": 2 },
+  { "titulo": "Stardew Valley", "plataforma": "PC", "precio": 13.99, "stock": 10 },
+  { "titulo": "Zelda: Tears of the Kingdom", "plataforma": "Switch", "precio": 59.99, "stock": 3 },
+  { "titulo": "Hollow Knight", "plataforma": "Switch", "precio": 14.99, "stock": 0 }
+]

@@ -1,0 +1,7 @@
+
+        Plataforma: todas
+        Juegos: 6
+        Valor del stock: 659.81 €
+        Sin stock: Minecraft, Hollow Knight
+        Más caro: EA Sports FC 26 (69.99 €)
+        

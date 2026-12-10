@@ -1,0 +1,15 @@
+<%- include('partials/cabecera') %>
+  <h1>Nuevo producto</h1>
+  <% if (typeof error !== 'undefined') { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+  <form action="/carta" method="POST">
+    <input class="form-control my-2" name="nombre"
+           placeholder="Nombre" value="<%= producto.nombre %>">
+    <input class="form-control my-2" name="categoria"
+           placeholder="Categoria" value="<%= producto.categoria %>">
+    <input class="form-control my-2" type="number" step="0.01" name="precio"
+           placeholder="Precio" value="<%= producto.precio %>">
+    <button class="btn btn-dark" type="submit">Añadir producto</button>
+  </form>
+<%- include('partials/pie') %>

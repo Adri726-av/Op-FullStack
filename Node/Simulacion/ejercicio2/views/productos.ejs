@@ -1,0 +1,33 @@
+<%- include('partials/cabecera') %>
+  <h1>Total: <%= productos.length%> productos</h1>
+  <% if (productos.length > 0) { %>
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+            <% productos.forEach(fila => { %>
+            <tr>
+                <td><%= fila.nombre %></td>
+                <td><%= fila.categoria %></td>
+                <td><%= fila.precio.toFixed(2) %>€</td>
+                <% if (fila.disponible) { %>
+                    <td>disponible</td>
+                <% } else { %>
+                    <td>agotado</td>
+                <% }%>
+                <td><a class="btn btn-warning btn-sm" href="/carta/<%= fila.id %>">Ver</a></td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+    <% } else { %>
+        <div class="alert alert-info"> No hay productos que mostrar</div>
+    <% } %>
+<%- include('partials/pie') %>
