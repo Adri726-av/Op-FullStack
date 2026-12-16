@@ -1,0 +1,78 @@
+@url = http://localhost:3000/api/juegos
+
+### ===== Ejercicio 1: lectura con filtros =====
+
+### Listar todos -> 200 y 6 juegos (el primero, EA Sports FC 26)
+GET {{url}}
+
+### Solo Switch -> 200: Hollow Knight, Mario Kart 8 Deluxe y Zelda
+GET {{url}}?plataforma=Switch
+
+### Precio máximo 30 -> 200: Hollow Knight, Minecraft y Stardew Valley
+GET {{url}}?max=30
+
+### Filtros combinados -> 200: solo Stardew Valley
+GET {{url}}?plataforma=PC&max=20
+
+### max no es un número -> 400 "max debe ser un número"
+GET {{url}}?max=abc
+
+### Plataforma sin juegos -> 200 y []
+GET {{url}}?plataforma=Xbox
+
+### Un juego por su id (copia un _id de la lista) -> 200
+GET {{url}}/6b0d728cd854d73bbe2cd684
+
+### Id con formato válido que no existe -> 404 "Juego no encontrado"
+GET {{url}}/6650a1f2c3b4d5e6f7a8b9ff
+
+### Id con formato no válido -> 400 "Id no válido"
+GET {{url}}/abc
+
+### ===== Ejercicio 2: crear, modificar y borrar =====
+
+### Crear Celeste -> 201 con el juego y su _id
+# @name nuevo
+POST {{url}}
+Content-Type: application/json
+
+{ "titulo": "Celeste", "plataforma": "PC", "precio": 19.99 }
+
+### Crear Celeste otra vez -> 400 "Ya existe un juego con ese título"
+POST {{url}}
+Content-Type: application/json
+
+{ "titulo": "Celeste", "plataforma": "PC", "precio": 19.99 }
+
+### Crear Tetris con precio negativo -> 400 "Revisa los datos..."
+POST {{url}}
+Content-Type: application/json
+
+{ "titulo": "Tetris", "plataforma": "PC", "precio": -5 }
+
+### PUT precio 9.99 -> 200 y precio 9.99 en la respuesta
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{ "precio": 9.99 }
+
+### PUT precio -1 -> 400
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{ "precio": -1 }
+
+### PUT título repetido (Minecraft) -> 400 "Ya existe un juego con ese título"
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{ "titulo": "Minecraft" }
+
+### DELETE de Celeste -> 204 sin cuerpo
+DELETE {{url}}/{{nuevo.response.body._id}}
+
+### DELETE de Celeste otra vez -> 404 "Juego no encontrado"
+DELETE {{url}}/{{nuevo.response.body._id}}
+
+### Otra vez 6 juegos
+GET {{url}}
